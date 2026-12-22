@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanRead Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <img class="logo" src="../icons/icon48.png" alt="">
+    <div class="head-txt">
+      <h1 data-i18n="appName">CleanRead Pro</h1>
+      <p data-i18n="tagline"></p>
+    </div>
+    <select id="langSel" class="lang" aria-label="Language"></select>
+  </header>
+
+  <section class="card hero">
+    <p class="sub" data-i18n="popupSubtitle"></p>
+    <button id="startBtn" class="cta big" type="button">
+      <span id="startTxt" data-i18n="startReading">Start reading</span>
+    </button>
+    <p id="statusText" class="status" aria-live="polite"></p>
+    <p class="hint" data-i18n="shortcutHint"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="settingsTitle">Reader settings</h2>
+    <div class="row">
+      <span class="label" data-i18n="themeLabel">Theme</span>
+      <div class="seg" id="themeSeg">
+        <button type="button" data-setting="theme" data-value="light" data-i18n="themeLight"></button>
+        <button type="button" data-setting="theme" data-value="sepia" data-i18n="themeSepia"></button>
+        <button type="button" data-setting="theme" data-value="dark" data-i18n="themeDark"></button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label" data-i18n="fontLabel">Font</span>
+      <div class="seg" id="fontSeg">
+        <button type="button" data-setting="font" data-value="sans" data-i18n="fontSans"></button>
+        <button type="button" data-setting="font" data-value="serif" data-i18n="fontSerif"></button>
+        <button type="button" data-setting="font" data-value="mono" data-i18n="fontMono"></button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label" data-i18n="sizeLabel">Text size</span>
+      <div class="seg size">
+        <button type="button" id="sizeDown" data-i18n-title="sizeDown">A−</button>
+        <span id="sizeVal" class="sizeval">18px</span>
+        <button type="button" id="sizeUp" data-i18n-title="sizeUp">A+</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 data-i18n="proSectionTitle">CleanRead Pro</h2>
+      <span id="planBadge" class="badge">FREE</span>
+    </div>
+    <div id="proActiveBox" hidden>
+      <p id="proActiveTxt" class="ok"></p>
+      <p id="proVerified" class="muted"></p>
+      <button id="removeLicense" class="link" type="button" data-i18n="removeLicense"></button>
+    </div>
+    <div id="freeBox">
+      <p id="freeLeft" class="muted"></p>
+      <p class="muted small" data-i18n="licenseHint"></p>
+      <div class="license-row">
+        <input id="licenseInput" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="licensePlaceholder">
+        <button id="activateBtn" class="cta small" type="button" data-i18n="activate"></button>
+      </div>
+      <p id="licenseMsg" class="msg" aria-live="polite"></p>
+    </div>
+    <a id="upgradeLink" class="upgrade" href="https://goodpicklab.gumroad.com/l/cleanread-pro" target="_blank" rel="noopener noreferrer" data-i18n="upgradeShort"></a>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 data-i18n="readingListTitle">Reading list</h2>
+      <span id="listCount" class="muted small"></span>
+    </div>
+    <div id="listLocked" class="locked">
+      <p data-i18n="listLocked"></p>
+      <a id="listUnlock" class="link" href="https://goodpicklab.gumroad.com/l/cleanread-pro" target="_blank" rel="noopener noreferrer" data-i18n="listUnlock"></a>
+    </div>
+    <div id="listBody" hidden>
+      <input id="listSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="readingListSearch">
+      <div id="tagFilter" class="tags"></div>
+      <ul id="listItems" class="items"></ul>
+      <p id="listEmpty" class="muted small" data-i18n="readingListEmpty"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span data-i18n="permissionsNote"></span>
+    <a id="privacyLink" href="https://yunitop.github.io/cleanread-pro/privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy"></a>
+  </footer>
+</div>
+<script src="../config.js"></script>
+<script src="../src/lib/i18n.js"></script>
+<script src="../src/lib/license.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

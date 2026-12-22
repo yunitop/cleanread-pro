@@ -1,0 +1,6 @@
+{
+  "extName": { "message": "CleanRead Pro — 읽기모드 & 마크다운 저장" },
+  "extDesc": { "message": "광고·팝업을 걷어낸 깔끔한 읽기모드. 마크다운·PDF·HTML로 1클릭 저장. 5개 언어, 100% 기기 내 처리." },
+  "actionTitle": { "message": "CleanRead Pro — 깔끔한 읽기모드" },
+  "commandDesc": { "message": "이 페이지에서 CleanRead 읽기모드 켜기/끄기" }
+}

@@ -1,0 +1,6 @@
+{
+  "extName": { "message": "CleanRead Pro — Reader Mode & Markdown Saver" },
+  "extDesc": { "message": "Clean reading view for any page: strip ads and popups, then save as Markdown, PDF or HTML. 5 languages, 100% on-device." },
+  "actionTitle": { "message": "CleanRead Pro — clean reading view" },
+  "commandDesc": { "message": "Toggle CleanRead reader on this page" }
+}

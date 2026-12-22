@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Quantum Sensors Are Quietly Reshaping Navigation - The Daily Sample</title>
+<meta property="og:title" content="How Quantum Sensors Are Quietly Reshaping Navigation">
+<meta property="og:site_name" content="The Daily Sample">
+<meta property="article:published_time" content="2026-12-20T08:00:00+09:00">
+<meta name="author" content="Mina Park">
+<meta name="description" content="Quantum sensors promise GPS-free navigation for ships, drones and underground trains.">
+<meta property="og:image" content="/photo.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, serif; color: #111; background: #fff; line-height: 1.5; }
+  .site-header { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; gap: 24px; align-items: center; }
+  .site-header nav a { color: #cbd5e1; margin-right: 14px; text-decoration: none; }
+  .ad-banner { background: #fde68a; text-align: center; padding: 18px; font-weight: 700; border-bottom: 2px solid #f59e0b; }
+  .layout { display: flex; gap: 32px; max-width: 1180px; margin: 24px auto; padding: 0 24px; }
+  main { flex: 1 1 auto; min-width: 0; }
+  #sidebar { flex: 0 0 280px; background: #f1f5f9; padding: 18px; border-radius: 10px; }
+  .post-content h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .byline { color: #64748b; font-size: 14px; margin: 0 0 20px; }
+  .post-content p { font-size: 18px; line-height: 1.7; }
+  .ad-inline { background: #fee2e2; border: 1px dashed #ef4444; padding: 14px; margin: 20px 0; font-weight: 700; }
+  .related-articles { background: #e0f2fe; padding: 14px; }
+  .site-footer { background: #0f172a; color: #94a3b8; padding: 28px 24px; text-align: center; }
+  .cookie-consent { position: fixed; left: 16px; bottom: 16px; background: #111827; color: #fff; padding: 16px 20px; border-radius: 10px; z-index: 50; }
+  .newsletter-popup { display: none; position: fixed; inset: 0; margin: auto; width: 420px; height: 220px; background: #fff; border: 4px solid #2563eb; border-radius: 14px; padding: 20px; z-index: 60; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .newsletter-popup h3 { margin: 0 0 8px; }
+  .comments { border-top: 2px solid #e2e8f0; margin-top: 28px; padding-top: 12px; }
+  .chat-widget { position: fixed; right: 16px; bottom: 16px; background: #2563eb; color: #fff; padding: 10px 16px; border-radius: 999px; z-index: 55; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <strong>The Daily Sample</strong>
+  <nav>
+    <a href="/world">World</a>
+    <a href="/tech">Tech</a>
+    <a href="/science">Science</a>
+    <a href="/opinion">Opinion</a>
+    <a href="/subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<div class="ad-banner">ADVERTISEMENT — Sponsored banner: try CloudMetrics Pro today, 40% off!</div>
+
+<div class="layout">
+  <main>
+    <article class="post-content">
+      <header class="article-header">
+        <h1>How Quantum Sensors Are Quietly Reshaping Navigation</h1>
+        <p class="byline">By Mina Park · Dec 20, 2026</p>
+      </header>
+
+      <p class="lead">For decades, ships, aircraft and drones have relied on satellites to know where they are. That assumption is now being challenged by a new generation of quantum sensors that measure acceleration, rotation and gravity with extraordinary precision, and that can work entirely without a signal from the sky.</p>
+
+      <p>Quantum sensing is not a new idea in the laboratory. What has changed in the past two years is that several teams have moved cold-atom interferometers from optical tables the size of a room into rugged enclosures that fit inside a shipping container. The result is a navigation instrument that does not drift like a conventional inertial unit, because it measures the fundamental properties of matter instead of integrating noisy signals over time.</p>
+
+      <p>Engineers describe the shift as a quiet revolution. Unlike quantum computing, which still struggles with error correction at scale, quantum sensors are already useful. They exploit the same delicate physics, but they read a physical quantity rather than storing and manipulating information, so the engineering bar is lower and the benefits arrive sooner.</p>
+
+      <h2>Why satellites are not enough</h2>
+
+      <p>Satellite navigation works beautifully until it doesn't. Signals are weak by the time they reach the ground, so jamming and spoofing are cheap ways to confuse a receiver. A ship can find its GPS screen showing a position hundreds of kilometres from where it actually is, and an underground train or a submarine gets no signal at all.</p>
+
+      <blockquote><p>If you can measure gravity and rotation locally with enough precision, you no longer need to ask a satellite where you are. The map is built into the physics.</p></blockquote>
+
+      <p>The first commercial customers are likely to be ports, mining companies and survey firms. All three need centimetre-level positioning in places where the sky is blocked or the signal is unreliable, and all three are willing to pay for equipment that does not fail when a jammer is switched on.</p>
+
+      <ul>
+        <li>Ports: automated cranes and tugboats that operate under bridge decks and beside tall containers.</li>
+        <li>Mining: autonomous haul trucks working inside deep pits where satellite geometry is poor.</li>
+        <li>Surveying: teams that map tunnels, caves and city streets without setting up base stations.</li>
+      </ul>
+
+      <figure>
+        <img src="/photo.png" alt="A compact quantum sensor inside a laboratory enclosure">
+        <figcaption>A compact cold-atom sensor being prepared for field trials at the harbour test site.</figcaption>
+      </figure>
+
+      <h2>From the lab to the harbour</h2>
+
+      <p>At a test site this autumn, a small vessel carried a prototype quantum inertial unit alongside a conventional GPS receiver. Over a six-hour route that passed beneath two bridges and close to a deliberately activated jammer, the <strong>quantum sensor</strong> held its position to within a few metres while the satellite fix drifted and then disappeared. The data was later compared with a survey-grade <a href="/reference-route">reference route</a> recorded before the trial.</p>
+
+      <pre><code>const drift = 0.4; // metres per hour
+const route = quantumUnit.track("harbour-six-hour");
+console.log(route.maxError, drift);</code></pre>
+
+      <p>Cost is still the main obstacle. A single research-grade cold-atom gravimeter can cost more than a house, and manufacturers admit that early commercial units will be expensive. But they point out that the electronics, lasers and vacuum packages are all improving on the same curve as telecom components, and that the second generation of products is already half the size and a fraction of the price of the first.</p>
+
+      <p>For now, most experts expect quantum navigation to arrive quietly: first as a backup instrument on high-value vessels and aircraft, then as a standard safety layer in vehicles that cannot afford to lose their sense of direction. The quiet change has already started.</p>
+
+      <div class="ad-inline">SPONSORED: Buy the Quantum Sensor Handbook — limited offer, click here now!</div>
+      <div class="related-articles">
+        <h3>Related articles</h3>
+        <a href="/related-1">Five charts that explain the sensor boom</a><br>
+        <a href="/related-2">Inside the race to build a navigation-grade atomic clock</a>
+      </div>
+    </article>
+
+    <section class="comments">
+      <h3>Comments</h3>
+      <p>Great article, I shared it with my team. This comment should never appear in reader view.</p>
+    </section>
+  </main>
+
+  <aside id="sidebar">
+    <h3>Most read</h3>
+    <ul>
+      <li><a href="/popular-1">Popular story one about markets</a></li>
+      <li><a href="/popular-2">Popular story two about weather</a></li>
+      <li><a href="/popular-3">Popular story three about sport</a></li>
+    </ul>
+    <div class="widget"><h4>Newsletter</h4><p>Sign up for our daily digest and get the top stories every morning.</p></div>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 The Daily Sample. All rights reserved. Footer text should be removed.</p>
+</footer>
+
+<div class="cookie-consent">
+  <p>We use cookies to improve your experience. This cookie notice must never appear in reader view.</p>
+  <button>Accept all</button>
+</div>
+
+<div class="newsletter-popup">
+  <h3>Subscribe to our newsletter</h3>
+  <p>Get daily updates delivered straight to your inbox! Popup text should be removed.</p>
+  <button>Sign up</button>
+</div>
+
+<div class="chat-widget">Chat with us</div>
+
+<script>
+  setTimeout(function () {
+    document.querySelector('.newsletter-popup').style.display = 'block';
+  }, 250);
+</script>
+</body>
+</html>

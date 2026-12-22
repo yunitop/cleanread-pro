@@ -1,0 +1,6 @@
+{
+  "extName": { "message": "CleanRead Pro — 閱讀模式與 Markdown 儲存" },
+  "extDesc": { "message": "任何網頁的清爽閱讀模式：移除廣告與彈窗，一鍵存成 Markdown、PDF 或 HTML。5 種語言，100% 本機處理。" },
+  "actionTitle": { "message": "CleanRead Pro — 清爽閱讀模式" },
+  "commandDesc": { "message": "在此頁面切換 CleanRead 閱讀模式" }
+}
