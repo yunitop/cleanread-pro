@@ -727,7 +727,7 @@ try {
   /* ================================================================ */
   const demoKey = License.generateKey('e2e-test');
 
-  await step('popup license: invalid key rejected, Gumroad key reports "not configured", demo key unlocks Pro', async () => {
+  await step('popup license: invalid key rejected, unknown Gumroad key rejected online, demo key unlocks Pro', async () => {
     await popup.bringToFront();
     // 1) invalid checksum key
     await popup.fill('#licenseInput', 'CLRD-AAAA-BBBB-0000');
@@ -738,12 +738,15 @@ try {
     assert.match(info.cls, /err/);
     assert.equal((await popupState()).pro, false);
 
-    // 2) Gumroad-format key while GUMROAD_PRODUCT_ID is empty → not configured, no network
+    // 2) Gumroad-format key with the live product_id → verified with Gumroad, unknown key rejected (or network error when offline)
     await popup.fill('#licenseInput', 'ABCDEFGH12345678IJKLMNOP90123456');
     await popup.click('#activateBtn');
-    await waitPopupUntil(() => document.getElementById('licenseMsg').textContent.includes('not connected'), null, 'not configured message');
+    await waitPopupUntil(() => {
+      const t = document.getElementById('licenseMsg').textContent;
+      return t === "That license key isn't valid. Please check and try again." || t.startsWith("Couldn't reach");
+    }, null, 'Gumroad key rejected');
     info = await popup.evaluate(() => ({ msg: document.getElementById('licenseMsg').textContent }));
-    assert.equal(info.msg, 'The Pro store is not connected yet. Try the reviewer demo key.');
+    assert.match(info.msg, /isn't valid|Couldn't reach/);
     assert.equal((await popupState()).pro, false);
 
     // 3) offline reviewer demo key

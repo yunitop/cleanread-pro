@@ -10,7 +10,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'u
 
 test('Manifest V3 with minimal permissions only', () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.0.1');
   assert.equal(manifest.default_locale, 'en');
   assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'scripting', 'storage']);
   // The only host permission is Gumroad's license API, used solely to verify a Pro key.
@@ -123,15 +123,15 @@ test('Network calls happen only in src/lib/license.js and only to Gumroad', () =
   }
 });
 
-test('config.js ships with an empty GUMROAD_PRODUCT_ID placeholder and the Goodpick Lab purchase URL', () => {
+test('config.js ships with the live GUMROAD_PRODUCT_ID and the Goodpick Lab purchase URL', () => {
   const cfg = require('../config.js');
-  assert.equal(cfg.GUMROAD_PRODUCT_ID, '');
+  assert.equal(cfg.GUMROAD_PRODUCT_ID, 'o9cr-KBsjSwO3akSBkycPw==');
   assert.equal(cfg.PURCHASE_URL, 'https://goodpicklab.gumroad.com/l/cleanread-pro');
   assert.equal(cfg.GUMROAD_PRODUCT_PERMALINK, 'cleanread-pro');
   assert.equal(cfg.FREE_MD_LIMIT, 5);
   const src = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
   assert.match(src, /GUMROAD PRODUCT ID/);
-  assert.match(src, /Paste its product_id/i);
+  assert.match(src, /product_id/i);
 });
 
 test('privacy.html carries all 5 languages and no remote assets', () => {

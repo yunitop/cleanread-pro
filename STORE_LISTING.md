@@ -1,4 +1,4 @@
-# Chrome Web Store — Submission Package (CleanRead Pro v1.0.0)
+# Chrome Web Store — Submission Package (CleanRead Pro v1.0.1)
 
 ## Item basics
 
@@ -12,13 +12,13 @@
 | Category | Productivity |
 | Secondary category | Tools (if offered) |
 | Languages | English, 한국어, 日本語, Tiếng Việt, 中文（繁體） |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Manifest | V3, minimum Chrome 114 |
 | Pricing | Free (optional Pro upgrade via Gumroad license key — $14.99 lifetime) |
 | Homepage URL | https://github.com/yunitop/cleanread-pro |
 | Support URL | https://github.com/yunitop/cleanread-pro/issues |
 | Privacy policy URL | https://yunitop.github.io/cleanread-pro/privacy.html (GitHub Pages from this repo's `main` branch) |
-| Package | `downloads/cleanread-pro-v1.0.0.zip` (built by `npm run build:zip`) |
+| Package | `downloads/cleanread-pro-v1.0.1.zip` (built by `npm run build:zip`) |
 | Reviewer demo key | `CLRD-N3ZH-P25W-AEEC` (offline Pro unlock for review / testing only) |
 
 ---
@@ -255,10 +255,10 @@ CleanRead Pro has one purpose: to display the article on the current web page in
 
 ## Reviewer notes
 
-- **Load the package:** `chrome://extensions` → Developer mode → *Load unpacked* → select the unzipped package (or use `downloads/cleanread-pro-v1.0.0.zip`).
+- **Load the package:** `chrome://extensions` → Developer mode → *Load unpacked* → select the unzipped package (or use `downloads/cleanread-pro-v1.0.1.zip`).
 - **Test the free flow:** open any long article page → click the CleanRead Pro icon → **Start reading** → the clean reader opens with the default Light theme. Try theme / font / size / width controls, search, **Copy text**, and **Markdown** (preview modal → Download .md). Five free Markdown downloads are allowed per calendar month.
 - **Test Pro features (no purchase needed):** open the popup → *CleanRead Pro* section → paste the reviewer demo key `CLRD-N3ZH-P25W-AEEC` → **Activate**. This key is validated locally with a checksum and makes no network request. Pro then unlocks unlimited Markdown exports, **HTML** (standalone archive download), **PDF** (opens the print dialog → choose *Save as PDF*) and the reading list (**Save** in the reader, manage search and tags in the popup).
-- **Test the Gumroad path:** a real Gumroad key (32 characters) is verified with `POST https://api.gumroad.com/v2/licenses/verify`. The live `product_id` is configured in `config.js` (`CR_CONFIG.GUMROAD_PRODUCT_ID`) after the Gumroad product is published; until then the popup shows a “store not connected” message for Gumroad keys.
+- **Test the Gumroad path:** a real Gumroad key (32 characters) is verified with `POST https://api.gumroad.com/v2/licenses/verify`. The live `product_id` (`o9cr-KBsjSwO3akSBkycPw==`) is configured in `config.js` (`CR_CONFIG.GUMROAD_PRODUCT_ID`).
 - **Paid features** are listed on the landing link `https://goodpicklab.gumroad.com/l/cleanread-pro` ($14.99 lifetime).
 - **Restricted pages:** on `chrome://` pages, the Chrome Web Store and other extension pages, the popup shows a clear “This page can't be read…” message instead of failing silently.
 - **Languages:** the UI follows the browser language and can be switched with the language selector in the popup (English, 한국어, 日本語, Tiếng Việt, 繁體中文).
@@ -268,8 +268,9 @@ CleanRead Pro has one purpose: to display the article on the current web page in
 - Icons: `icons/icon16.png`, `icons/icon32.png`, `icons/icon48.png`, `icons/icon128.png` (store: `store/icon-128.png`, `store/icon-512.png`)
 - Screenshots (1280×800): `downloads/cleanread-pro-1-reader-light.png`, `downloads/cleanread-pro-2-reader-dark.png`, `downloads/cleanread-pro-3-popup-pro.png`
 - Privacy policy: `privacy.html` → https://yunitop.github.io/cleanread-pro/privacy.html
-- Package: `downloads/cleanread-pro-v1.0.0.zip`
+- Package: `downloads/cleanread-pro-v1.0.1.zip`
 
 ## Changelog
 
+- **1.0.1 (2026-12-22)** — Gumroad Pro store connected: live `product_id` in `config.js` so Gumroad license keys verify online against the published CleanRead Pro product. Version bump for the Gumroad download package.
 - **1.0.0 (2026-12-22)** — First release: one-click reader view (ads, popups, sidebars removed), themes, typography and width controls, in-article search, reading time, copy text/HTML, Markdown export with YAML frontmatter (free: 5/month with preview), Pro: unlimited Markdown, print-optimised PDF, standalone HTML, local reading list with search and tags. 5 languages (EN · KO · JA · ZH-TW · VI). Offline demo key for reviewers.

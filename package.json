@@ -1,6 +1,6 @@
 {
   "name": "cleanread-pro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "CleanRead Pro — Reader mode, Markdown / PDF / HTML export and reading list (Chrome MV3 extension)",
   "scripts": {

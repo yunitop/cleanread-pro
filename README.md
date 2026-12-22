@@ -58,7 +58,7 @@ Repository: <https://github.com/yunitop/cleanread-pro> · Privacy policy: <https
   node scripts/gen-key.mjs "reviewer-label"
   ```
 
-- ⚠️ `config.js` ships with `GUMROAD_PRODUCT_ID: ''` (empty) because the Gumroad product has not been published yet. **Before publishing:** create *CleanRead Pro* on Gumroad ($14.99) and paste its `product_id` into `config.js` (clearly marked `▼▼▼ GUMROAD PRODUCT ID — PASTE HERE ▼▼▼`), then rebuild the ZIP. Until then, Gumroad-format keys show the “store not connected” message and the demo key still works.
+- `config.js` ships with the live Gumroad `product_id` (`o9cr-KBsjSwO3akSBkycPw==`) for **CleanRead Pro — Pro License** ($14.99 lifetime) at <https://goodpicklab.gumroad.com/l/cleanread-pro>. If the id is ever emptied, Gumroad-format keys show the “store not connected” message and only the demo key works.
 
 ## 3. Permissions & privacy
 
@@ -78,7 +78,7 @@ Repository: <https://github.com/yunitop/cleanread-pro> · Privacy policy: <https
 
 ```
 manifest.json               MV3 manifest (activeTab, scripting, storage; api.gumroad.com)
-config.js                   GUMROAD_PRODUCT_ID (fill before publishing), PURCHASE_URL, FREE_MD_LIMIT
+config.js                   GUMROAD_PRODUCT_ID (CleanRead Pro product), PURCHASE_URL, FREE_MD_LIMIT
 _locales/{en,ko,ja,vi,zh_TW}/messages.json   Manifest name / description
 background/service-worker.js   Injects the reader on demand; relays popup + shortcut toggles
 content/reader-style.js     Shadow-DOM stylesheet string (themes, typography, toolbar, modal)
@@ -112,7 +112,7 @@ npm test            # node --test tests/*.test.js  (unit tests: extraction, mark
 npm run test:e2e    # real Chrome + unpacked extension via playwright-core (tests/e2e/run-ext-tests.mjs)
 npm run icons       # regenerate PNG icons
 npm run gen-key -- "label"   # offline demo key
-npm run build:zip   # -> ../downloads/cleanread-pro-v1.0.0.zip
+npm run build:zip   # -> ../downloads/cleanread-pro-v1.0.1.zip
 ```
 
 The E2E suite loads the unpacked extension in Chrome, grants `activeTab` via CDP `Extensions.triggerAction`, opens the popup, and drives the real reader overlay on a fixture article page stuffed with ads, a sidebar, a cookie notice and a newsletter popup. It checks extraction, theme/font/size/line-height/width switching, in-article search, clipboard copy, free Markdown preview + 5/month limit + upgrade modal, demo-key activation, Pro Markdown/HTML/PDF exports, the reading list (save, search, tags, delete), 5-language switching and `Esc` to close — and asserts zero console errors.

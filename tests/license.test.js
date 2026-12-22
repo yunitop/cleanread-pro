@@ -21,7 +21,7 @@ function jsonResponse(status, data) {
 
 test('configure applies CR_CONFIG values and exposes getters', () => {
   License.configure(CFG);
-  assert.equal(License.productId, '');
+  assert.equal(License.productId, 'o9cr-KBsjSwO3akSBkycPw==');
   assert.equal(License.purchaseUrl, 'https://goodpicklab.gumroad.com/l/cleanread-pro');
   assert.equal(License.freeMdLimit, 5);
   License.configure({ GUMROAD_PRODUCT_ID: 'prod_123', PURCHASE_URL: 'https://goodpicklab.gumroad.com/l/x', FREE_MD_LIMIT: 7 });
@@ -29,7 +29,7 @@ test('configure applies CR_CONFIG values and exposes getters', () => {
   assert.equal(License.purchaseUrl, 'https://goodpicklab.gumroad.com/l/x');
   assert.equal(License.freeMdLimit, 7);
   License.configure(CFG);
-  assert.equal(License.productId, '');
+  assert.equal(License.productId, 'o9cr-KBsjSwO3akSBkycPw==');
   assert.equal(License.purchaseUrl, 'https://goodpicklab.gumroad.com/l/cleanread-pro');
   assert.equal(License.freeMdLimit, 5);
 });
@@ -86,9 +86,9 @@ test('verifyLicense returns invalid for malformed input', async () => {
   assert.equal(res.error, 'invalid');
 });
 
-test('verifyLicense returns not_configured for Gumroad keys while product_id is empty', async () => {
+test('verifyLicense returns not_configured when no product_id is configured', async () => {
   let called = false;
-  const res = await License.verifyLicense(GUMROAD_KEY, { fetchImpl: () => { called = true; } });
+  const res = await License.verifyLicense(GUMROAD_KEY, { productId: '', fetchImpl: () => { called = true; } });
   assert.equal(res.ok, false);
   assert.equal(res.error, 'not_configured');
   assert.equal(called, false, 'no request sent without a configured product');
